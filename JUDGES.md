@@ -2,7 +2,7 @@
 
 ## 1 minute: open the page
 
-Open the hosted page and wait about 10 s while Relate builds the transit graph in your tab. The status bar shows the timing.
+Open https://lgoyal6.github.io/valley/ and wait 10 to 20 s while Relate builds the transit graph in your tab. The status bar shows the timing.
 
 - **Panel 1:** Lumen and Cogent sit at the top of the single-points-of-failure board. Click either one to see how many networks lose transit if it fails. Flip the toggle to June 2019 to compare.
 - **Panel 3:** the 2019 Verizon leak, replayed against today's ASPA records. Today 92.0% of the leaked prefixes are stopped. Tick "DQE publishes ASPA" and it goes to 100%.
