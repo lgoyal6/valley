@@ -1,0 +1,560 @@
+{
+ "method": "Check the dominator claim against two sources that did not produce it.\n\nFor a seeded random sample of networks stranded behind a carrier:\n  RIPE RIS (RIPEstat bgp-state): what fraction of the observed paths to the network's\n    first announced prefix actually cross the carrier? The claim predicts ~100%.\n  IHR AS hegemony (Fontugne et al., 2018): the carrier's hegemony score for that origin,\n    computed by IIJ from BGP data with its own method. 1.0 means every path crosses it.\nResults are cached under data/cache so a rerun costs no requests.",
+ "ihr_day": "2026-12-09",
+ "seed": 7,
+ "carriers": {
+  "174": {
+   "stranded": 695,
+   "sampled": 25,
+   "ris_checked": 22,
+   "ris_all_paths_via_carrier": 22,
+   "ris_path_share_via_carrier": 1.0,
+   "ihr_checked": 22,
+   "ihr_hegemony_ge_0_9": 22,
+   "ihr_hegemony_median": 1.0,
+   "rows": [
+    {
+     "origin": 54349,
+     "prefix": "50.59.84.0/24",
+     "ris_paths": 329,
+     "ris_via_carrier": 329,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 26508,
+     "prefix": "38.87.83.0/24",
+     "ris_paths": 329,
+     "ris_via_carrier": 329,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 199383,
+     "prefix": "91.235.138.0/24",
+     "ris_paths": 329,
+     "ris_via_carrier": 329,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 401010,
+     "prefix": "23.148.136.0/24",
+     "ris_paths": 329,
+     "ris_via_carrier": 329,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 13545,
+     "prefix": "38.128.196.0/24",
+     "ris_paths": 329,
+     "ris_via_carrier": 329,
+     "ihr_hegemony": 0.9464285714285714
+    },
+    {
+     "origin": 16376,
+     "prefix": "37.35.88.0/22",
+     "ris_paths": 330,
+     "ris_via_carrier": 330,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 394331,
+     "prefix": "38.10.80.0/24",
+     "ris_paths": 329,
+     "ris_via_carrier": 329,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 18966,
+     "ris": "no announced prefix",
+     "ihr_hegemony": null
+    },
+    {
+     "origin": 63458,
+     "prefix": "192.40.229.0/24",
+     "ris_paths": 329,
+     "ris_via_carrier": 329,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 397640,
+     "prefix": "161.199.56.0/24",
+     "ris_paths": 329,
+     "ris_via_carrier": 329,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 14238,
+     "prefix": "199.15.132.0/24",
+     "ris_paths": 329,
+     "ris_via_carrier": 329,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 265617,
+     "prefix": "45.190.237.0/24",
+     "ris_paths": 329,
+     "ris_via_carrier": 329,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 32942,
+     "ris": "no announced prefix",
+     "ihr_hegemony": null
+    },
+    {
+     "origin": 11805,
+     "prefix": "2602:fd63:31::/48",
+     "ris_paths": 308,
+     "ris_via_carrier": 308,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 17002,
+     "prefix": "208.185.8.0/24",
+     "ris_paths": 329,
+     "ris_via_carrier": 329,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 206250,
+     "prefix": "2a01:62a0::/32",
+     "ris_paths": 306,
+     "ris_via_carrier": 306,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 204238,
+     "prefix": "193.22.14.0/24",
+     "ris_paths": 329,
+     "ris_via_carrier": 329,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 15326,
+     "prefix": "23.128.32.0/24",
+     "ris_paths": 329,
+     "ris_via_carrier": 329,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 36536,
+     "prefix": "208.92.209.0/24",
+     "ris_paths": 329,
+     "ris_via_carrier": 329,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 18505,
+     "prefix": "156.9.128.0/22",
+     "ris_paths": 330,
+     "ris_via_carrier": 330,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 395507,
+     "prefix": "38.99.245.0/24",
+     "ris_paths": 329,
+     "ris_via_carrier": 329,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 204935,
+     "prefix": "38.77.52.0/22",
+     "ris_paths": 326,
+     "ris_via_carrier": 326,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 14268,
+     "prefix": "74.119.3.0/24",
+     "ris_paths": 329,
+     "ris_via_carrier": 329,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 396278,
+     "ris": "no announced prefix",
+     "ihr_hegemony": null
+    },
+    {
+     "origin": 22633,
+     "prefix": "165.254.242.0/24",
+     "ris_paths": 329,
+     "ris_via_carrier": 329,
+     "ihr_hegemony": 1.0
+    }
+   ]
+  },
+  "3356": {
+   "stranded": 869,
+   "sampled": 25,
+   "ris_checked": 24,
+   "ris_all_paths_via_carrier": 23,
+   "ris_path_share_via_carrier": 0.9994,
+   "ihr_checked": 24,
+   "ihr_hegemony_ge_0_9": 24,
+   "ihr_hegemony_median": 1.0,
+   "rows": [
+    {
+     "origin": 22221,
+     "prefix": "167.19.96.0/19",
+     "ris_paths": 328,
+     "ris_via_carrier": 328,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 5307,
+     "prefix": "156.112.106.0/24",
+     "ris_paths": 325,
+     "ris_via_carrier": 325,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 29591,
+     "prefix": "217.70.208.0/22",
+     "ris_paths": 328,
+     "ris_via_carrier": 328,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 273211,
+     "prefix": "45.68.58.0/24",
+     "ris_paths": 328,
+     "ris_via_carrier": 323,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 352,
+     "prefix": "2608:16b:4300::/40",
+     "ris_paths": 329,
+     "ris_via_carrier": 329,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 408,
+     "prefix": "139.242.72.0/24",
+     "ris_paths": 325,
+     "ris_via_carrier": 325,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 400816,
+     "prefix": "204.154.9.0/24",
+     "ris_paths": 327,
+     "ris_via_carrier": 327,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 54241,
+     "prefix": "65.120.237.0/24",
+     "ris_paths": 327,
+     "ris_via_carrier": 327,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 722,
+     "prefix": "214.6.80.0/24",
+     "ris_paths": 324,
+     "ris_via_carrier": 324,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 27046,
+     "prefix": "2608:146:4::/48",
+     "ris_paths": 328,
+     "ris_via_carrier": 328,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 137194,
+     "prefix": "103.104.131.0/24",
+     "ris_paths": 327,
+     "ris_via_carrier": 327,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 363,
+     "prefix": "139.241.127.0/24",
+     "ris_paths": 325,
+     "ris_via_carrier": 325,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 46679,
+     "prefix": "192.86.3.0/24",
+     "ris_paths": 327,
+     "ris_via_carrier": 327,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 14049,
+     "ris": "no announced prefix",
+     "ihr_hegemony": null
+    },
+    {
+     "origin": 341,
+     "prefix": "55.88.0.0/16",
+     "ris_paths": 325,
+     "ris_via_carrier": 325,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 634,
+     "prefix": "214.58.168.0/23",
+     "ris_paths": 324,
+     "ris_via_carrier": 324,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 32635,
+     "prefix": "207.114.160.0/24",
+     "ris_paths": 327,
+     "ris_via_carrier": 327,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 30697,
+     "prefix": "159.242.248.0/22",
+     "ris_paths": 328,
+     "ris_via_carrier": 328,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 400,
+     "prefix": "132.3.104.0/21",
+     "ris_paths": 326,
+     "ris_via_carrier": 326,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 15206,
+     "prefix": "146.12.167.0/24",
+     "ris_paths": 327,
+     "ris_via_carrier": 327,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 656,
+     "prefix": "139.242.48.0/24",
+     "ris_paths": 325,
+     "ris_via_carrier": 325,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 54983,
+     "prefix": "199.60.255.0/24",
+     "ris_paths": 327,
+     "ris_via_carrier": 327,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 32124,
+     "prefix": "65.116.78.0/24",
+     "ris_paths": 328,
+     "ris_via_carrier": 328,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 364,
+     "prefix": "55.16.211.0/24",
+     "ris_paths": 324,
+     "ris_via_carrier": 324,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 401246,
+     "prefix": "64.239.37.0/24",
+     "ris_paths": 327,
+     "ris_via_carrier": 327,
+     "ihr_hegemony": 1.0
+    }
+   ]
+  },
+  "13335": {
+   "stranded": 371,
+   "sampled": 25,
+   "ris_checked": 25,
+   "ris_all_paths_via_carrier": 25,
+   "ris_path_share_via_carrier": 1.0,
+   "ihr_checked": 25,
+   "ihr_hegemony_ge_0_9": 25,
+   "ihr_hegemony_median": 1.0,
+   "rows": [
+    {
+     "origin": 54991,
+     "prefix": "198.232.168.0/24",
+     "ris_paths": 366,
+     "ris_via_carrier": 366,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 24984,
+     "prefix": "195.12.178.0/24",
+     "ris_paths": 365,
+     "ris_via_carrier": 365,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 134999,
+     "prefix": "103.90.3.0/24",
+     "ris_paths": 365,
+     "ris_via_carrier": 365,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 394303,
+     "prefix": "74.121.204.0/22",
+     "ris_paths": 367,
+     "ris_via_carrier": 367,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 13180,
+     "prefix": "193.148.38.0/23",
+     "ris_paths": 365,
+     "ris_via_carrier": 365,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 16363,
+     "prefix": "217.146.224.0/23",
+     "ris_paths": 365,
+     "ris_via_carrier": 365,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 205615,
+     "prefix": "204.237.253.0/24",
+     "ris_paths": 365,
+     "ris_via_carrier": 365,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 17624,
+     "prefix": "202.46.22.0/23",
+     "ris_paths": 365,
+     "ris_via_carrier": 365,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 62975,
+     "prefix": "198.181.28.0/22",
+     "ris_paths": 367,
+     "ris_via_carrier": 367,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 212102,
+     "prefix": "185.113.251.0/24",
+     "ris_paths": 365,
+     "ris_via_carrier": 365,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 14345,
+     "prefix": "192.92.242.0/23",
+     "ris_paths": 365,
+     "ris_via_carrier": 365,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 201708,
+     "prefix": "185.62.173.0/24",
+     "ris_paths": 365,
+     "ris_via_carrier": 365,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 33198,
+     "prefix": "65.169.156.0/24",
+     "ris_paths": 366,
+     "ris_via_carrier": 366,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 11466,
+     "prefix": "63.64.85.0/24",
+     "ris_paths": 367,
+     "ris_via_carrier": 367,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 17023,
+     "prefix": "158.106.224.0/21",
+     "ris_paths": 365,
+     "ris_via_carrier": 365,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 150680,
+     "prefix": "202.172.6.0/24",
+     "ris_paths": 365,
+     "ris_via_carrier": 365,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 138626,
+     "prefix": "103.126.82.0/24",
+     "ris_paths": 366,
+     "ris_via_carrier": 366,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 16096,
+     "prefix": "84.20.221.0/24",
+     "ris_paths": 366,
+     "ris_via_carrier": 366,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 40657,
+     "prefix": "198.105.26.0/24",
+     "ris_paths": 367,
+     "ris_via_carrier": 367,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 17289,
+     "prefix": "135.84.68.0/24",
+     "ris_paths": 366,
+     "ris_via_carrier": 366,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 208346,
+     "prefix": "94.154.133.0/24",
+     "ris_paths": 365,
+     "ris_via_carrier": 365,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 139688,
+     "prefix": "103.143.164.0/24",
+     "ris_paths": 368,
+     "ris_via_carrier": 368,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 14516,
+     "prefix": "185.197.54.0/24",
+     "ris_paths": 366,
+     "ris_via_carrier": 366,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 209242,
+     "prefix": "216.198.54.0/24",
+     "ris_paths": 366,
+     "ris_via_carrier": 366,
+     "ihr_hegemony": 1.0
+    },
+    {
+     "origin": 20285,
+     "prefix": "198.145.32.0/24",
+     "ris_paths": 366,
+     "ris_via_carrier": 366,
+     "ihr_hegemony": 1.0
+    }
+   ]
+  }
+ }
+}
