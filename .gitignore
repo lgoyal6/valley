@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/cache/
+data/valley/
+data/live/
+data/derived/
+*.rl
+web/node_modules/
+web/dist/
+web/public/graph/

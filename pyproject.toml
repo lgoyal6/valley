@@ -1,0 +1,48 @@
+[project]
+name = "valley"
+version = "0.1.0"
+description = "The internet's routing graph as an agent's working context, in one Relate file"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+  "relate-db==1.6.0",
+  "httpx>=0.27",
+  "websockets>=13",
+  "mcp>=1.2",
+  "mrtparse>=2.2",
+  "pybgpkit-parser>=0.25.0",
+]
+
+[project.optional-dependencies]
+agent = [
+    "anthropic>=0.40",
+]
+
+[project.scripts]
+valley = "valley.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/valley"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]  # the formatter owns line length; long lines left are Cypher literals
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_aspa.py" = ["E741"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--ignore=tests/e2e_web.py"
