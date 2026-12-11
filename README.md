@@ -2,6 +2,8 @@
 
 **Is your internet one network away from going dark?**
 
+**Live demo: https://lgoyal6.github.io/valley/** (runs entirely in your browser; the transit graph is ready in about 10 to 20 s)
+
 Valley puts the routing graph of the whole internet into one Relate database:
 
 - 95,739 autonomous systems
