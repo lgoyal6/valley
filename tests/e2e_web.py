@@ -2,6 +2,7 @@
 
     cd web && pnpm build && cd ..
     uv run --with playwright python tests/e2e_web.py web/dist <screenshot-dir>
+    uv run --with playwright python tests/e2e_web.py https://lgoyal6.github.io/valley/ <dir>
 
 Asserts that the in-tab Relate graph reproduces the Python results: Cogent strands 695
 networks, and the TypeScript ASPA port stops exactly 5,778 of 6,282 leaked prefixes.
@@ -39,9 +40,11 @@ def click_and_wait(pg, sel: str, seconds: float = 1.5) -> None:
 
 
 def main(root: str, shots: str) -> None:
+    url = root if root.startswith("http") else None
     handler = functools.partial(Handler, directory=root)
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), handler)
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    srv = None if url else http.server.ThreadingHTTPServer(("127.0.0.1", PORT), handler)
+    if srv:
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
     errors: list[str] = []
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="chrome", headless=True)
@@ -50,7 +53,7 @@ def main(root: str, shots: str) -> None:
         pg.on("pageerror", lambda e: errors.append(str(e)))
 
         t = time.time()
-        pg.goto(f"http://127.0.0.1:{PORT}/index.html")
+        pg.goto(url or f"http://127.0.0.1:{PORT}/index.html")
         try:
             pg.wait_for_function("document.body.classList.contains('ready')", timeout=60000)
         except Exception as e:
@@ -93,7 +96,8 @@ def main(root: str, shots: str) -> None:
         assert not errors, errors
         print("ok")
         browser.close()
-    srv.shutdown()
+    if srv:
+        srv.shutdown()
 
 
 if __name__ == "__main__":
