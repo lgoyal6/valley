@@ -1,0 +1,14 @@
+{
+ "WHO_IS_STUCK": "MATCH (d:AS {asn: $asn})<-[:DEPENDS_ON {snap: $snap}]-+(x:AS)\nRETURN x.asn AS asn, x.name AS name, x.org AS org, x.cc AS cc,\n       x.blast_radius AS also_strands, x.aspa AS publishes_aspa\nORDER BY also_strands DESC, asn",
+ "STUCK_BY_COUNTRY": "MATCH (d:AS {asn: $asn})<-[:DEPENDS_ON {snap: $snap}]-+(x:AS)\nRETURN x.cc AS cc, count(*) AS networks ORDER BY networks DESC LIMIT 15",
+ "SINGLE_POINTS": "MATCH (a:AS) WHERE a.blast_radius >= $min\nRETURN a.asn AS asn, a.name AS name, a.org AS org, a.cc AS cc, a.clique AS tier1,\n       a.blast_radius AS strands, a.blast_radius_2019 AS strands_2019, a.aspa AS publishes_aspa\nORDER BY strands DESC LIMIT $limit",
+ "DEPENDENCY_CHAIN": "MATCH p = (x:AS {asn: $asn})-[:DEPENDS_ON {snap: $snap}]->*(top:AS)\nWHERE NOT (top)-[:DEPENDS_ON {snap: $snap}]->()\nRETURN [n IN nodes(p) | {asn: n.asn, name: n.name}] AS chain",
+ "PROVIDERS_ASOF": "MATCH (x:AS {asn: $asn})-[r:CUSTOMER_OF]->(p:AS) WHERE $snap IN r.snaps\nRETURN p.asn AS asn, p.name AS name, p.aspa AS publishes_aspa ORDER BY asn",
+ "LOOKUP": "MATCH (a:AS)\nWHERE a.asn = $asn OR toLower(a.name) CONTAINS toLower($text) OR toLower(a.org) CONTAINS toLower($text)\nRETURN a.asn AS asn, a.name AS name, a.org AS org, a.cc AS cc,\n       a.blast_radius AS strands, a.aspa AS publishes_aspa\nORDER BY strands DESC, asn LIMIT 15",
+ "ASPA_DISAGREES": "MATCH (c:AS)-[:ATTESTS]->(p:AS)\nWHERE NOT EXISTS { MATCH (c)-[r:CUSTOMER_OF]->(p) WHERE $snap IN r.snaps }\nOPTIONAL MATCH (c)-[pr:PEERS_WITH]-(p) WHERE $snap IN pr.snaps\nRETURN c.asn AS customer, c.name AS customer_name, p.asn AS attested_provider,\n       p.name AS provider_name, pr IS NOT NULL AS caida_says_peer\nLIMIT $limit",
+ "ASPA_GAP": "MATCH (a:AS) WHERE a.blast_radius >= $min AND NOT a.aspa\nRETURN a.asn AS asn, a.name AS name, a.blast_radius AS strands ORDER BY strands DESC LIMIT $limit",
+ "INCIDENT": "MATCH (i:Incident {id: $id})\nOPTIONAL MATCH (i)-[:LEAKED_BY]->(l) OPTIONAL MATCH (i)-[:LEAKED_TO]->(t)\nRETURN i {.*} AS incident, l.asn AS leaker, l.name AS leaker_name, t.asn AS leaked_to",
+ "INCIDENT_STILL_ACCEPTED": "MATCH (:Incident {id: $id})<-[:PART_OF]-(r:LeakedRoute)-[:ORIGINATED_BY]->(o:AS)\nWHERE r.outcome_today <> 'Invalid'\nWITH o, sum(r.n_prefixes) AS prefixes, collect(r)[0] AS example\nRETURN o.asn AS origin, o.name AS name, prefixes, example.why AS why, example.path AS path\nORDER BY prefixes DESC LIMIT $limit",
+ "INCIDENTS": "MATCH (i:Incident)\nOPTIONAL MATCH (i)-[:AFFECTS]->(a:AS)\nWITH i, count(a) AS affects\nRETURN i.id AS id, i.kind AS kind, i.title AS title, coalesce(i.created, i.started) AS at,\n       i.author AS author, i.summary AS summary, affects\nORDER BY at DESC LIMIT $limit",
+ "LIVE_STATS": "MATCH (o:Observation)\nRETURN count(o) AS observations,\n       sum(CASE WHEN o.aspa = 'Invalid' THEN 1 ELSE 0 END) AS invalid,\n       sum(CASE WHEN o.aspa = 'Unknown' THEN 1 ELSE 0 END) AS unknown,\n       max(o.ts) AS last_ts"
+}

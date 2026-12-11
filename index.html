@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Valley · Is your internet one network away from going dark?</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%222%22/%3E%3Cpath d=%22M3 4l5 9 5-9%22 stroke=%22%23f3efe6%22 stroke-width=%222%22 fill=%22none%22/%3E%3C/svg%3E" />
+    <meta name="description" content="The internet's routing graph, built and queried in your browser with Relate by Neo4j." />
+    <script type="module" crossorigin src="./assets/index-DTobNFKH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BCwJFg-T.css">
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand"><span class="mark">V</span> Valley</div>
+      <p id="status">starting Relate in your browser…</p>
+    </header>
+
+    <section class="hero">
+      <p class="kicker">Relate by Neo4j · the whole internet, in this tab</p>
+      <h1>Is your internet one network away from going&nbsp;dark?</h1>
+      <p class="lede">
+        On December 1, Cogent had a 27-minute outage across 23 countries; on December 2, Lumen went down for
+        10 minutes
+        (<a href="https://www.networkworld.com/article/4113326/2026-network-outage-report-and-internet-health-check.html">ThousandEyes</a>).
+        Valley loads the routing graph of 95,739 networks into
+        <b>Relate</b>, Neo4j's embedded graph database, running as WebAssembly in this page, and finds the
+        networks that have no way around a single carrier.
+      </p>
+    </section>
+
+    <section class="panel" id="carrier">
+      <div class="panel-head">
+        <h2><span>1</span> Single points of failure</h2>
+        <label class="toggle"><input type="checkbox" id="year" /> <span id="year-label">December 2026</span></label>
+      </div>
+      <p class="sub">
+        A network is <b>stranded</b> by a carrier when every path it can buy to the rest of the internet runs
+        through that carrier. Computed as a dominator tree over the 170,045 customer-to-provider links of December 2026
+        (Cooper, Harvey and Kennedy, 2001), stored in the graph as <code>DEPENDS_ON</code>.
+      </p>
+      <div class="grid">
+        <div>
+          <ol id="board" class="board"></ol>
+          <details id="board-cy" class="cy"></details>
+        </div>
+        <div class="detail">
+          <h3 id="carrier-name">…</h3>
+          <p id="carrier-asn" class="muted"></p>
+          <div class="stat"><b id="stuck-n">…</b><span>networks lose transit if it fails<br /><small id="stuck-delta"></small></span></div>
+          <canvas id="rings" aria-label="Stranded networks by depth"></canvas>
+          <div id="cc" class="cc"></div>
+          <ul id="stuck-list" class="stuck"></ul>
+          <details id="stuck-cy" class="cy"></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2><span>2</span> Check your own network</h2>
+      <p class="sub">Search runs against the graph in this tab. Nothing you type leaves your browser.</p>
+      <input id="isp" type="search" placeholder="Your ISP, university or company, or an ASN like AS7922" autocomplete="off" />
+      <ul id="results" class="results"></ul>
+      <details id="search-cy" class="cy"></details>
+      <div id="explain" class="explain"></div>
+      <details id="explain-cy" class="cy"></details>
+    </section>
+
+    <section class="panel" id="leak">
+      <h2><span>3</span> The 2019 leak, replayed against today's internet</h2>
+      <p class="sub">
+        On 2019-06-24, Allegheny Technologies (AS396531) leaked routes from DQE (AS33154) to Verizon (AS701),
+        which accepted them and took parts of Cloudflare, Amazon and Facebook offline. Valley replayed
+        <b>11.1M</b> real announcements from three RIPE RIS collectors in that window, found every leaked path, and checks
+        each one with the IETF ASPA algorithm (draft-ietf-sidrops-aspa-verification-33) against the
+        <b id="aspa-count">…</b> ASPA records published today.
+      </p>
+      <div class="leakgrid">
+        <div class="score">
+          <p class="big"><b id="stopped">…</b> of 6,282 leaked prefixes stopped</p>
+          <div id="meter" class="meter"><i></i></div>
+          <p><b id="pct">…</b> stopped · <b id="through">…</b> still get through</p>
+          <p class="muted small">A prefix counts as stopped only if every leaked path carrying it is Invalid. Assumes Verizon enforces ASPA.</p>
+        </div>
+        <div>
+          <p class="sub">What if they published?</p>
+          <div id="levers" class="levers"></div>
+        </div>
+      </div>
+      <div id="path" class="path"></div>
+      <details id="leak-cy" class="cy"></details>
+    </section>
+
+    <section class="panel">
+      <h2><span>4</span> Ask the graph</h2>
+      <p class="sub">Full Cypher against the same Relate database. Schema: <code>(:AS)-[:CUSTOMER_OF|PEERS_WITH|ATTESTS|DEPENDS_ON]-&gt;(:AS)</code></p>
+      <div id="samples" class="samples"></div>
+      <textarea id="q" spellcheck="false" rows="5"></textarea>
+      <button id="run" class="run">Run</button>
+      <div id="q-out" class="q-out"></div>
+    </section>
+
+    <footer>
+      <p>
+        Data: CAIDA AS Relationships (serial-2) Jun 2019 and Dec 2026, CAIDA AS Organizations, rpki-client validated ASPA,
+        RIPE RIS. Relationships are inferred (Luckie et al., IMC 2013); a stranded network loses transit, not its own peering.
+        The same graph powers an MCP server an agent can query and write its findings back into.
+        <a href="https://github.com/lgoyal6/valley">Source on GitHub</a>.
+      </p>
+    </footer>
+  </body>
+</html>
